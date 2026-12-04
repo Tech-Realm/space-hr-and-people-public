@@ -1,0 +1,56 @@
+{
+ "id_prefix": "PAY",
+ "state_field": "status",
+ "unique": [
+  "employee",
+  "period"
+ ],
+ "asserts": [
+  "abs(net - (gross - tax - deductions)) < 0.01",
+  "gross >= 0"
+ ],
+ "fields": {
+  "employee": {
+   "required": true
+  },
+  "period": {
+   "required": true
+  },
+  "gross": {
+   "required": true,
+   "type": "number",
+   "min": 0
+  },
+  "tax": {
+   "required": true,
+   "type": "number",
+   "min": 0
+  },
+  "deductions": {
+   "type": "number",
+   "min": 0,
+   "default": "0"
+  },
+  "net": {
+   "required": true,
+   "type": "number"
+  },
+  "status": {
+   "enum": [
+    "draft",
+    "approved",
+    "paid"
+   ],
+   "default": "draft"
+  }
+ },
+ "transitions": {
+  "draft": [
+   "approved"
+  ],
+  "approved": [
+   "paid",
+   "draft"
+  ]
+ }
+}

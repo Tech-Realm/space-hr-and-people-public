@@ -1,0 +1,42 @@
+{
+  "1.0.0": {
+    "at": "2026-12-04",
+    "cost": {
+      "api_usd": null,
+      "compute_secs_avg": 0.27
+    },
+    "env": "darwin-a8f040c2",
+    "failed": [],
+    "history": [
+      {
+        "at": "2026-12-04T00:29:50",
+        "env": "darwin-a8f040c2",
+        "inputs": "default",
+        "ok": true,
+        "route": "stdlib-reference",
+        "run": "r_7c733c1b17",
+        "secs": 0.38
+      },
+      {
+        "at": "2026-12-04T10:13:26",
+        "env": "darwin-a8f040c2",
+        "inputs": "default",
+        "ok": true,
+        "route": "stdlib-reference",
+        "run": "r_00d3495aa1",
+        "secs": 0.15
+      }
+    ],
+    "inputs": "default",
+    "ok": true,
+    "passed": 2,
+    "reliability": {
+      "ok": 2,
+      "total": 2
+    },
+    "route": "stdlib-reference",
+    "run": "r_00d3495aa1",
+    "secs": 0.15,
+    "total": 2
+  }
+}

@@ -1,0 +1,92 @@
+{
+ "steps": [
+  {
+   "op": "create",
+   "as": "c1",
+   "record": {
+    "name": "Cand One",
+    "email": "c1@example.com",
+    "role": "Frontend dev",
+    "source": "referral"
+   }
+  },
+  {
+   "op": "create",
+   "as": "c2",
+   "record": {
+    "name": "Cand Two",
+    "email": "c2@example.com",
+    "role": "Frontend dev"
+   }
+  },
+  {
+   "op": "create",
+   "as": "c3",
+   "record": {
+    "name": "Cand Three",
+    "email": "c3@example.com",
+    "role": "Support agent",
+    "source": "linkedin"
+   }
+  },
+  {
+   "op": "move",
+   "id": "$c1",
+   "to": "screen"
+  },
+  {
+   "op": "move",
+   "id": "$c1",
+   "to": "interview",
+   "set": {
+    "score": 8
+   }
+  },
+  {
+   "op": "move",
+   "id": "$c1",
+   "to": "offer"
+  },
+  {
+   "op": "move",
+   "id": "$c1",
+   "to": "hired",
+   "expect": {
+    "state": "hired"
+   }
+  },
+  {
+   "op": "move",
+   "id": "$c2",
+   "to": "offer",
+   "expect_error": "not allowed"
+  },
+  {
+   "op": "move",
+   "id": "$c2",
+   "to": "rejected"
+  },
+  {
+   "op": "metric",
+   "name": "rollup",
+   "args": {
+    "by": "stage"
+   },
+   "expect": {
+    "rollup": {
+     "hired": 1,
+     "rejected": 1,
+     "applied": 1
+    }
+   }
+  },
+  {
+   "op": "export",
+   "format": "csv",
+   "file": "candidates.csv",
+   "expect": {
+    "rows": 3
+   }
+  }
+ ]
+}

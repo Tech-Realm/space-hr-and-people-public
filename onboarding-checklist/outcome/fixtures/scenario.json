@@ -1,0 +1,92 @@
+{
+ "steps": [
+  {
+   "op": "create",
+   "as": "a",
+   "record": {
+    "employee": "omar",
+    "item": "Contract signed",
+    "owner": "hr",
+    "due": "2026-11-01"
+   }
+  },
+  {
+   "op": "create",
+   "as": "b",
+   "record": {
+    "employee": "omar",
+    "item": "Laptop + accounts (email, chat, git)",
+    "owner": "it",
+    "due": "2026-11-01"
+   }
+  },
+  {
+   "op": "create",
+   "as": "c",
+   "record": {
+    "employee": "omar",
+    "item": "First-week plan and buddy",
+    "owner": "manager",
+    "due": "2026-11-03"
+   }
+  },
+  {
+   "op": "create",
+   "as": "d",
+   "record": {
+    "employee": "omar",
+    "item": "Read handbook + security policy",
+    "owner": "employee",
+    "due": "2026-11-07"
+   }
+  },
+  {
+   "op": "create",
+   "record": {
+    "employee": "omar",
+    "item": "x",
+    "owner": "ceo"
+   },
+   "expect_error": "not in"
+  },
+  {
+   "op": "move",
+   "id": "$a",
+   "to": "done"
+  },
+  {
+   "op": "move",
+   "id": "$b",
+   "to": "done"
+  },
+  {
+   "op": "metric",
+   "name": "checklist",
+   "args": {
+    "by": "employee"
+   },
+   "expect": {
+    "progress": {
+     "omar": "2/4"
+    }
+   }
+  },
+  {
+   "op": "list",
+   "where": {
+    "status": "todo"
+   },
+   "expect": {
+    "count": 2
+   }
+  },
+  {
+   "op": "export",
+   "format": "json",
+   "file": "onboarding.json",
+   "expect": {
+    "rows": 4
+   }
+  }
+ ]
+}
