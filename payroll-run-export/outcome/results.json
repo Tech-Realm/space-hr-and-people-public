@@ -3,7 +3,7 @@
     "at": "2026-12-04",
     "cost": {
       "api_usd": null,
-      "compute_secs_avg": 0.18
+      "compute_secs_avg": 0.29
     },
     "env": "darwin-a8f040c2",
     "failed": [],
@@ -25,18 +25,72 @@
         "route": "stdlib-reference",
         "run": "r_41462a1895",
         "secs": 0.25
+      },
+      {
+        "at": "2026-12-04T17:59:08",
+        "env": "darwin-a8f040c2",
+        "inputs": "default",
+        "ok": true,
+        "route": "stdlib-reference",
+        "run": "r_9c5959c237",
+        "secs": 0.34
+      },
+      {
+        "at": "2026-12-04T17:59:08",
+        "env": "darwin-a8f040c2",
+        "inputs": "default",
+        "ok": true,
+        "route": "stdlib-reference",
+        "run": "r_30bdae4e03",
+        "secs": 0.26
+      },
+      {
+        "at": "2026-12-04T17:59:08",
+        "env": "darwin-a8f040c2",
+        "inputs": "default",
+        "ok": true,
+        "route": "stdlib-reference",
+        "run": "r_d919ef015b",
+        "secs": 0.27
+      },
+      {
+        "at": "2026-12-04T18:11:10",
+        "env": "darwin-a8f040c2",
+        "inputs": "default",
+        "ok": true,
+        "route": "stdlib-reference",
+        "run": "r_2253f4817c",
+        "secs": 0.51
+      },
+      {
+        "at": "2026-12-04T18:11:11",
+        "env": "darwin-a8f040c2",
+        "inputs": "default",
+        "ok": true,
+        "route": "stdlib-reference",
+        "run": "r_ce9dc0879f",
+        "secs": 0.39
+      },
+      {
+        "at": "2026-12-04T18:11:11",
+        "env": "darwin-a8f040c2",
+        "inputs": "default",
+        "ok": true,
+        "route": "stdlib-reference",
+        "run": "r_2a50f10cd7",
+        "secs": 0.17
       }
     ],
     "inputs": "default",
     "ok": true,
     "passed": 2,
     "reliability": {
-      "ok": 2,
-      "total": 2
+      "ok": 8,
+      "total": 8
     },
     "route": "stdlib-reference",
-    "run": "r_41462a1895",
-    "secs": 0.25,
+    "run": "r_2a50f10cd7",
+    "secs": 0.17,
     "total": 2
   }
 }

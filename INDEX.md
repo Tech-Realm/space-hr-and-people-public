@@ -15,7 +15,7 @@ Goal: Keep an employee directory: add people, block duplicate emails, mark leave
 - keys: none
 - tools: python3, docker
 - tested with: claude-opus-4
-- checks: L1 executed · 2/2 via stdlib-reference · reliability 2/2
+- checks: L2 test-verified · 2/2 via stdlib-reference · reliability 8/8
 
 ### leave-requests 1.0.0
 
@@ -27,7 +27,7 @@ Goal: Handle leave requests without overlaps and keep each person's balance righ
 - keys: none
 - tools: python3, docker
 - tested with: claude-opus-4
-- checks: L1 executed · 2/2 via stdlib-reference · reliability 2/2
+- checks: L2 test-verified · 2/2 via stdlib-reference · reliability 8/8
 
 ### onboarding-checklist 1.0.0
 
@@ -39,7 +39,7 @@ Goal: Onboard a new hire with a checklist (HR, IT, manager, employee) and see pr
 - keys: none
 - tools: python3, docker
 - tested with: claude-opus-4
-- checks: L1 executed · 2/2 via stdlib-reference · reliability 2/2
+- checks: L2 test-verified · 2/2 via stdlib-reference · reliability 8/8
 
 ### payroll-run-export 1.0.0
 
@@ -51,7 +51,7 @@ Goal: Run a monthly payroll sheet where every net pay adds up, approve it and ex
 - keys: none
 - tools: python3, docker
 - tested with: claude-opus-4
-- checks: L1 executed · 2/2 via stdlib-reference · reliability 2/2
+- checks: L2 test-verified · 2/2 via stdlib-reference · reliability 8/8
 
 ### recruiting-pipeline 1.0.0
 
@@ -63,5 +63,5 @@ Goal: Move candidates through a hiring pipeline (applied to hired) and report pe
 - keys: none
 - tools: python3, docker
 - tested with: claude-opus-4
-- checks: L1 executed · 2/2 via stdlib-reference · reliability 2/2
+- checks: L2 test-verified · 2/2 via stdlib-reference · reliability 8/8
 <!-- lp:generated:end -->
