@@ -1,0 +1,58 @@
+{
+ "id_prefix": "LV",
+ "state_field": "status",
+ "no_overlap": {
+  "resource": "employee",
+  "start": "start",
+  "end": "end",
+  "ignore_states": [
+   "rejected",
+   "cancelled"
+  ]
+ },
+ "fields": {
+  "employee": {
+   "required": true
+  },
+  "type": {
+   "enum": [
+    "annual",
+    "sick",
+    "unpaid"
+   ],
+   "default": "annual"
+  },
+  "start": {
+   "required": true,
+   "type": "datetime"
+  },
+  "end": {
+   "required": true,
+   "type": "datetime"
+  },
+  "days": {
+   "required": true,
+   "type": "number",
+   "min": 0.5
+  },
+  "status": {
+   "enum": [
+    "requested",
+    "approved",
+    "rejected",
+    "cancelled"
+   ],
+   "default": "requested"
+  }
+ },
+ "transitions": {
+  "requested": [
+   "approved",
+   "rejected",
+   "cancelled"
+  ],
+  "approved": [
+   "cancelled"
+  ]
+ }
+}

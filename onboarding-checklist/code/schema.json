@@ -1,0 +1,39 @@
+{
+ "id_prefix": "ONB",
+ "state_field": "status",
+ "fields": {
+  "employee": {
+   "required": true
+  },
+  "item": {
+   "required": true
+  },
+  "owner": {
+   "enum": [
+    "hr",
+    "it",
+    "manager",
+    "employee"
+   ],
+   "required": true
+  },
+  "due": {
+   "type": "datetime"
+  },
+  "status": {
+   "enum": [
+    "todo",
+    "done"
+   ],
+   "default": "todo"
+  }
+ },
+ "transitions": {
+  "todo": [
+   "done"
+  ],
+  "done": [
+   "todo"
+  ]
+ }
+}

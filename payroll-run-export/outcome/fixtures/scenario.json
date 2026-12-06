@@ -1,0 +1,90 @@
+{
+ "steps": [
+  {
+   "op": "create",
+   "as": "p1",
+   "record": {
+    "employee": "ali",
+    "period": "2026-11",
+    "gross": 300000,
+    "tax": 15000,
+    "deductions": 5000,
+    "net": 280000
+   }
+  },
+  {
+   "op": "create",
+   "as": "p2",
+   "record": {
+    "employee": "sara",
+    "period": "2026-11",
+    "gross": 250000,
+    "tax": 10000,
+    "net": 240000
+   }
+  },
+  {
+   "op": "create",
+   "record": {
+    "employee": "omar",
+    "period": "2026-11",
+    "gross": 100000,
+    "tax": 1000,
+    "net": 100000
+   },
+   "expect_error": "assert failed"
+  },
+  {
+   "op": "create",
+   "record": {
+    "employee": "ali",
+    "period": "2026-11",
+    "gross": 1,
+    "tax": 0,
+    "net": 1
+   },
+   "expect_error": "duplicate"
+  },
+  {
+   "op": "move",
+   "id": "$p1",
+   "to": "paid",
+   "expect_error": "not allowed"
+  },
+  {
+   "op": "move",
+   "id": "$p1",
+   "to": "approved"
+  },
+  {
+   "op": "move",
+   "id": "$p1",
+   "to": "paid",
+   "expect": {
+    "state": "paid"
+   }
+  },
+  {
+   "op": "metric",
+   "name": "rollup",
+   "args": {
+    "by": "period",
+    "sum": "net"
+   },
+   "expect": {
+    "rollup": {
+     "2026-11": 520000.0
+    }
+   }
+  },
+  {
+   "op": "export",
+   "format": "csv",
+   "file": "payroll-2026-11.csv",
+   "expect": {
+    "rows": 2,
+    "read_back": 2
+   }
+  }
+ ]
+}

@@ -1,0 +1,65 @@
+{
+ "id_prefix": "CAN",
+ "state_field": "stage",
+ "unique": [
+  "email",
+  "role"
+ ],
+ "fields": {
+  "name": {
+   "required": true
+  },
+  "email": {
+   "required": true,
+   "type": "email"
+  },
+  "role": {
+   "required": true
+  },
+  "source": {
+   "enum": [
+    "upwork",
+    "linkedin",
+    "referral",
+    "website"
+   ],
+   "default": "website"
+  },
+  "stage": {
+   "enum": [
+    "applied",
+    "screen",
+    "interview",
+    "offer",
+    "hired",
+    "rejected"
+   ],
+   "default": "applied"
+  },
+  "score": {
+   "type": "number",
+   "min": 0,
+   "max": 10
+  }
+ },
+ "transitions": {
+  "applied": [
+   "screen",
+   "rejected"
+  ],
+  "screen": [
+   "interview",
+   "rejected"
+  ],
+  "interview": [
+   "offer",
+   "rejected"
+  ],
+  "offer": [
+   "hired",
+   "rejected"
+  ],
+  "hired": [],
+  "rejected": []
+ }
+}

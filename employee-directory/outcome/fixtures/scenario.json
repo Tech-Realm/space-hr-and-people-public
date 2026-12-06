@@ -1,0 +1,97 @@
+{
+ "steps": [
+  {
+   "op": "create",
+   "as": "e1",
+   "record": {
+    "name": "Ali Test",
+    "email": "ali@example.com",
+    "department": "eng",
+    "role": "Engineer",
+    "start_date": "2025-02-01"
+   }
+  },
+  {
+   "op": "create",
+   "as": "e2",
+   "record": {
+    "name": "Sara Test",
+    "email": "sara@example.com",
+    "department": "ops",
+    "role": "Ops lead",
+    "start_date": "2024-06-15"
+   }
+  },
+  {
+   "op": "create",
+   "as": "e3",
+   "record": {
+    "name": "Omar Test",
+    "email": "omar@example.com",
+    "department": "eng",
+    "role": "Engineer",
+    "manager": "Ali Test",
+    "start_date": "2026-11-01"
+   }
+  },
+  {
+   "op": "create",
+   "record": {
+    "name": "Dup",
+    "email": "ali@example.com",
+    "department": "sales",
+    "start_date": "2026-01-01"
+   },
+   "expect_error": "duplicate"
+  },
+  {
+   "op": "list",
+   "where": {
+    "department": "eng"
+   },
+   "expect": {
+    "count": 2
+   }
+  },
+  {
+   "op": "move",
+   "id": "$e2",
+   "to": "leaver",
+   "expect": {
+    "state": "leaver"
+   }
+  },
+  {
+   "op": "list",
+   "where": {
+    "status": "active"
+   },
+   "expect": {
+    "count": 2
+   }
+  },
+  {
+   "op": "metric",
+   "name": "rollup",
+   "args": {
+    "by": "department",
+    "where": {
+     "status": "active"
+    }
+   },
+   "expect": {
+    "rollup": {
+     "eng": 2
+    }
+   }
+  },
+  {
+   "op": "export",
+   "format": "csv",
+   "file": "directory.csv",
+   "expect": {
+    "rows": 3
+   }
+  }
+ ]
+}

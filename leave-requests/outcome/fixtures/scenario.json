@@ -1,0 +1,104 @@
+{
+ "steps": [
+  {
+   "op": "create",
+   "as": "r1",
+   "record": {
+    "employee": "ali",
+    "start": "2026-12-08",
+    "end": "2026-12-11",
+    "days": 3
+   }
+  },
+  {
+   "op": "create",
+   "record": {
+    "employee": "ali",
+    "start": "2026-12-10",
+    "end": "2026-12-12",
+    "days": 2
+   },
+   "expect_error": "overlaps"
+  },
+  {
+   "op": "create",
+   "as": "r2",
+   "record": {
+    "employee": "sara",
+    "start": "2026-12-15",
+    "end": "2026-12-17",
+    "days": 2
+   }
+  },
+  {
+   "op": "create",
+   "as": "r3",
+   "record": {
+    "employee": "ali",
+    "start": "2026-12-22",
+    "end": "2026-12-23",
+    "days": 1
+   }
+  },
+  {
+   "op": "move",
+   "id": "$r1",
+   "to": "approved"
+  },
+  {
+   "op": "move",
+   "id": "$r2",
+   "to": "approved"
+  },
+  {
+   "op": "move",
+   "id": "$r3",
+   "to": "rejected",
+   "expect": {
+    "state": "rejected"
+   }
+  },
+  {
+   "op": "move",
+   "id": "$r3",
+   "to": "approved",
+   "expect_error": "not allowed"
+  },
+  {
+   "op": "create",
+   "as": "r4",
+   "record": {
+    "employee": "ali",
+    "start": "2026-12-22",
+    "end": "2026-12-23",
+    "days": 1,
+    "type": "sick"
+   }
+  },
+  {
+   "op": "metric",
+   "name": "leave_balance",
+   "args": {
+    "allowance": 20,
+    "employees": [
+     "ali",
+     "sara"
+    ]
+   },
+   "expect": {
+    "balance": {
+     "ali": 17.0,
+     "sara": 18.0
+    }
+   }
+  },
+  {
+   "op": "export",
+   "format": "csv",
+   "file": "leave.csv",
+   "expect": {
+    "rows": 4
+   }
+  }
+ ]
+}

@@ -1,0 +1,46 @@
+{
+ "id_prefix": "EMP",
+ "state_field": "status",
+ "unique": [
+  "email"
+ ],
+ "fields": {
+  "name": {
+   "required": true
+  },
+  "email": {
+   "required": true,
+   "type": "email"
+  },
+  "department": {
+   "enum": [
+    "eng",
+    "ops",
+    "sales",
+    "support"
+   ],
+   "required": true
+  },
+  "role": {},
+  "manager": {},
+  "start_date": {
+   "type": "datetime",
+   "required": true
+  },
+  "status": {
+   "enum": [
+    "active",
+    "leaver"
+   ],
+   "default": "active"
+  }
+ },
+ "transitions": {
+  "active": [
+   "leaver"
+  ],
+  "leaver": [
+   "active"
+  ]
+ }
+}
