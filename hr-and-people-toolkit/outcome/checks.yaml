@@ -1,0 +1,13 @@
+checks:
+  - {"name": "employee-directory.reference-flow", "run": "cd tools/employee-directory && { python3 code/refflow.py scenario code/schema.json outcome/fixtures/scenario.json --out outcome/out ; }", "expect_stdout": "FLOW OK"}
+  - {"name": "employee-directory.export-readable", "run": "cd tools/employee-directory && { python3 -c \"import glob,os;fs=glob.glob('outcome/out/*.csv')+glob.glob('outcome/out/*.json');assert fs and all(os.path.getsize(f)>20 for f in fs);print('EXPORTS',len(fs))\" ; }", "expect_regex": "EXPORTS [1-9]"}
+  - {"name": "leave-requests.reference-flow", "run": "cd tools/leave-requests && { python3 code/refflow.py scenario code/schema.json outcome/fixtures/scenario.json --out outcome/out ; }", "expect_stdout": "FLOW OK"}
+  - {"name": "leave-requests.export-readable", "run": "cd tools/leave-requests && { python3 -c \"import glob,os;fs=glob.glob('outcome/out/*.csv')+glob.glob('outcome/out/*.json');assert fs and all(os.path.getsize(f)>20 for f in fs);print('EXPORTS',len(fs))\" ; }", "expect_regex": "EXPORTS [1-9]"}
+  - {"name": "onboarding-checklist.reference-flow", "run": "cd tools/onboarding-checklist && { python3 code/refflow.py scenario code/schema.json outcome/fixtures/scenario.json --out outcome/out ; }", "expect_stdout": "FLOW OK"}
+  - {"name": "onboarding-checklist.export-readable", "run": "cd tools/onboarding-checklist && { python3 -c \"import glob,os;fs=glob.glob('outcome/out/*.csv')+glob.glob('outcome/out/*.json');assert fs and all(os.path.getsize(f)>20 for f in fs);print('EXPORTS',len(fs))\" ; }", "expect_regex": "EXPORTS [1-9]"}
+  - {"name": "payroll-run-export.reference-flow", "run": "cd tools/payroll-run-export && { python3 code/refflow.py scenario code/schema.json outcome/fixtures/scenario.json --out outcome/out ; }", "expect_stdout": "FLOW OK"}
+  - {"name": "payroll-run-export.export-readable", "run": "cd tools/payroll-run-export && { python3 -c \"import glob,os;fs=glob.glob('outcome/out/*.csv')+glob.glob('outcome/out/*.json');assert fs and all(os.path.getsize(f)>20 for f in fs);print('EXPORTS',len(fs))\" ; }", "expect_regex": "EXPORTS [1-9]"}
+  - {"name": "recruiting-pipeline.reference-flow", "run": "cd tools/recruiting-pipeline && { python3 code/refflow.py scenario code/schema.json outcome/fixtures/scenario.json --out outcome/out ; }", "expect_stdout": "FLOW OK"}
+  - {"name": "recruiting-pipeline.export-readable", "run": "cd tools/recruiting-pipeline && { python3 -c \"import glob,os;fs=glob.glob('outcome/out/*.csv')+glob.glob('outcome/out/*.json');assert fs and all(os.path.getsize(f)>20 for f in fs);print('EXPORTS',len(fs))\" ; }", "expect_regex": "EXPORTS [1-9]"}
+rubric:
+  - "Each tool's result is correct on a file of your own."

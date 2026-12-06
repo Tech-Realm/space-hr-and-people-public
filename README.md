@@ -9,11 +9,7 @@
 
 | Pack | Version | Summary | Keys (env names) | Checks |
 |---|---|---|---|---|
-| [employee-directory](employee-directory/) | 1.0.0 | Keep an employee directory: add people, block duplicate emails, mark leavers, count by department, export | - | L2 test-verified · 2/2 via stdlib-reference · reliability 8/8 |
-| [leave-requests](leave-requests/) | 1.0.0 | Handle leave requests without overlaps and keep each person's balance right | - | L2 test-verified · 2/2 via stdlib-reference · reliability 8/8 |
-| [onboarding-checklist](onboarding-checklist/) | 1.0.0 | Onboard a new hire with a checklist (HR, IT, manager, employee) and see progress | - | L2 test-verified · 2/2 via stdlib-reference · reliability 8/8 |
-| [payroll-run-export](payroll-run-export/) | 1.0.0 | Run a monthly payroll sheet where every net pay adds up, approve it and export it | - | L2 test-verified · 2/2 via stdlib-reference · reliability 8/8 |
-| [recruiting-pipeline](recruiting-pipeline/) | 1.0.0 | Move candidates through a hiring pipeline (applied to hired) and report per stage | - | L2 test-verified · 2/2 via stdlib-reference · reliability 8/8 |
+| [hr-and-people-toolkit](hr-and-people-toolkit/) | 1.0.0 | 5 small hR & people tools in one pack, each with its own spec, fixture and check: employee-directory, leave-requests, onboarding-checklist, payroll-run-export, recruiting-pipeline. | - | L1 executed · 10/10 via local · reliability 1/1 |
 
 Keys this space uses (names only; values stay in each user's vault): none
 
